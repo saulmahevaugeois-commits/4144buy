@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>4144BUY — Maison de Mode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:   #0A0A0A;
+  --dark:    #141414;
+  --card-bg: #1C1C1C;
+  --gold:    #C9A96E;
+  --gold-lt: #E2C99A;
+  --cream:   #F5F0E8;
+  --muted:   #6B6B6B;
+  --border:  #2A2A2A;
+  --white:   #FFFFFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--black);
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ── HEADER ── */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s, background 0.4s, backdrop-filter 0.4s;
+}
+
+header.scrolled {
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--border);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.logo::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.logo:hover::after { width: 100%; }
+
+.logo .gold { color: var(--gold); }
+
+nav {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.35s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--cream);
+}
+
+.nav-link.active::after,
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cart-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--cream);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+.cart-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── PAGE SYSTEM ── */
+.page {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  min-height: 100vh;
+  padding-top: 72px;
+}
+
+.page.active {
+  display: block;
+}
+
+.page.visible {
+  opacity: 1;
+}
+
+/* ══════════════════════════════════
+   ACCUEIL
+══════════════════════════════════ */
+.hero {
+  position: relative;
+  height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 0 32px;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 60%, rgba(201,169,110,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(64px, 10vw, 128px);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 56px;
+  font-weight: 400;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cream);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.hero-cta:hover { color: var(--gold); }
+
+.hero-cta-line {
+  width: 48px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s ease;
+}
+.hero-cta:hover .hero-cta-line { width: 72px; }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-scroll span {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollAnim 2s ease-in-out infinite;
+}
+
+@keyframes scrollAnim {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ── CATEGORIES SECTION ── */
+.categories-section {
+  padding: 120px 48px;
+  border-top: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.section-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: var(--cream);
+}
+
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  margin-left: 8px;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+}
+
+.cat-card {
+  position: relative;
+  aspect-ratio: 3/4;
+  background: var(--card-bg);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 28px 24px;
+  transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
+  border: none;
+}
+
+.cat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.2) 60%, transparent 100%);
+  z-index: 1;
+}
+
+.cat-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.cat-card:hover::after { transform: scaleX(1); }
+
+.cat-card:hover {
+  transform: scale(1.01);
+}
+
+.cat-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  opacity: 0.15;
+  transition: opacity 0.4s, transform 0.5s;
+}
+
+.cat-card:hover .cat-placeholder {
+  opacity: 0.25;
+  transform: scale(1.05);
+}
+
+.cat-content {
+  position: relative;
+  z-index: 2;
+}
+
+.cat-roman {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+
+.cat-name-card {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--cream);
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.cat-count-card {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════
+   PRODUCT PAGES
+══════════════════════════════════ */
+.product-page-header {
+  padding: 64px 48px 48px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.product-page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px;
+  font-weight: 300;
+  letter-spacing: -1px;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.product-page-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.product-count {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  padding-bottom: 12px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2px;
+  padding: 2px;
+}
+
+/* ── PRODUCT CARD ── */
+.p-card {
+  background: var(--card-bg);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.p-card-media {
+  position: relative;
+  aspect-ratio: 3/4;
+  background: var(--dark);
+  overflow: hidden;
+}
+
+.p-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--border);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.4s;
+}
+
+.p-card-placeholder svg {
+  width: 52px;
+  height: 52px;
+  opacity: 0.2;
+  transition: opacity 0.4s;
+}
+
+.p-card:hover .p-card-placeholder { color: var(--muted); }
+.p-card:hover .p-card-placeholder svg { opacity: 0.35; }
+
+.p-badge {
+  position: absolute;
+  top: 16px; left: 16px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  z-index: 2;
+}
+
+.p-badge-new {
+  background: var(--cream);
+  color: var(--black);
+}
+
+.p-badge-sale {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.p-card-reveal {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,10,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.p-card:hover .p-card-reveal { opacity: 1; }
+
+.p-reveal-text {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 4px;
+}
+
+.p-card-body {
+  padding: 20px 20px 24px;
+}
+
+.p-card-cat {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.p-card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.p-card-price {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.p-old-price {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: line-through;
+  font-weight: 300;
+}
+
+.p-divider {
+  width: 24px;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 16px;
+}
+
+.p-size-label {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.p-sizes {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.p-size-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.p-size-btn:hover {
+  border-color: var(--gold);
+  color: var(--cream);
+}
+
+.p-size-btn.selected {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+}
+
+.p-size-btn.unavailable {
+  opacity: 0.2;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+.p-size-btn.unavailable:hover {
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.p-add-btn {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid var(--cream);
+  color: var(--cream);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.p-add-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; right: 100%; bottom: 0;
+  background: var(--gold);
+  transition: left 0.4s ease, right 0.4s ease;
+  z-index: 0;
+}
+
+.p-add-btn:hover::before {
+  left: 0;
+  right: 0;
+}
+
+.p-add-btn:hover {
+  color: var(--black);
+  border-color: var(--gold);
+}
+
+.p-add-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── TOAST ── */
+#toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--cream);
+  color: var(--black);
+  padding: 14px 28px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 9999;
+  border-left: 3px solid var(--gold);
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 120px;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footer-logo .gold { color: var(--gold); }
+
+.footer-info {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-align: right;
+  line-height: 1.8;
+}
+
+/* ── BACK BUTTON ── */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  transition: color 0.3s;
+  margin: 0 48px;
+  padding-top: 28px;
+}
+
+.back-btn:hover { color: var(--gold); }
+.back-arrow { font-size: 14px; transition: transform 0.3s; }
+.back-btn:hover .back-arrow { transform: translateX(-4px); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .cat-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  header { padding: 0 20px; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-page-header { padding: 40px 20px 32px; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .product-page-title { font-size: 48px; }
+  nav { display: none; }
+  .categories-section { padding: 60px 20px; }
+  .hero-title { font-size: 56px; }
+  footer { flex-direction: column; gap: 20px; padding: 32px 20px; }
+  .footer-info { text-align: left; }
+  .back-btn { margin: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header id="main-header">
+  <a class="logo" onclick="showPage('accueil')">41<span class="gold">44</span>BUY</a>
+  <nav>
+    <button class="nav-link active" onclick="showPage('accueil')">Accueil</button>
+    <button class="nav-link" onclick="showPage('tshirts')">T-shirts</button>
+    <button class="nav-link" onclick="showPage('vestes')">Vestes</button>
+    <button class="nav-link" onclick="showPage('pantalons')">Pantalons</button>
+    <button class="nav-link" onclick="showPage('accessoires')">Accessoires</button>
+    <button class="nav-link" onclick="showPage('chaussures')">Chaussures</button>
+  </nav>
+  <div class="header-right">
+    <button class="cart-btn">🛍 Panier</button>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════
+     PAGE : ACCUEIL
+══════════════════════════════════ -->
+<div class="page active" id="page-accueil">
+
+  <section class="hero">
+    <div class="hero-eyebrow">Collection 2025</div>
+    <h1 class="hero-title">L'élégance<br><em>redéfinie.</em></h1>
+    <p class="hero-sub">Vêtements & Chaussures de prestige</p>
+    <button class="hero-cta" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
+      <span class="hero-cta-line"></span>
+      Découvrir la collection
+      <span class="hero-cta-line"></span>
+    </button>
+    <div class="hero-scroll">
+      <span>Défiler</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <section class="categories-section" id="categories">
+    <div class="section-header">
+      <span class="section-number">I</span>
+      <h2 class="section-title">Nos catégories</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="cat-grid">
+      <button class="cat-card" onclick="showPage('tshirts')">
+        <div class="cat-placeholder">👕</div>
+        <div class="cat-content">
+          <div class="cat-roman">I</div>
+          <div class="cat-name-card">T-shirts</div>
+          <div class="cat-count-card">2 pièces</div>
+        </div>
+      </button>
+      <button class="cat-card" onclick="showPage('vestes')">
+        <div class="cat-placeholder">🧥</div>
+        <div class="cat-content">
+          <div class="cat-roman">II</div>
+          <div class="cat-name-card">Vestes</div>
+          <div class="cat-count-card">2 pièces</div>
+        </div>
+      </button>
+      <button class="cat-card" onclick="showPage('pantalons')">
+        <div class="cat-placeholder">👖</div>
+        <div class="cat-content">
+          <div class="cat-roman">III</div>
+          <div class="cat-name-card">Pantalons</div>
+          <div class="cat-count-card">1 pièce</div>
+        </div>
+      </button>
+      <button class="cat-card" onclick="showPage('accessoires')">
+        <div class="cat-placeholder">🎒</div>
+        <div class="cat-content">
+          <div class="cat-roman">IV</div>
+          <div class="cat-name-card">Accessoires</div>
+          <div class="cat-count-card">1 pièce</div>
+        </div>
+      </button>
+      <button class="cat-card" onclick="showPage('chaussures')">
+        <div class="cat-placeholder">👟</div>
+        <div class="cat-content">
+          <div class="cat-roman">V</div>
+          <div class="cat-name-card">Chaussures</div>
+          <div class="cat-count-card">14 pièces</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">41<span class="gold">44</span>BUY</div>
+    <div class="footer-info">
+      Tous droits réservés © 2025<br>
+      contact@4144buy.com
+    </div>
+  </footer>
+
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE : T-SHIRTS
+══════════════════════════════════ -->
+<div class="page" id="page-tshirts">
+  <button class="back-btn" onclick="showPage('accueil')"><span class="back-arrow">←</span> Accueil</button>
+  <div class="product-page-header">
+    <h2 class="product-page-title">T-<em>shirts</em></h2>
+    <span class="product-count">2 pièces</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <span class="p-badge p-badge-new">Nouveau</span>
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M8 16l8-8h12l4 6 4-6h12l8 8-8 6v28H16V22L8 16z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">T-shirt</div>
+        <div class="p-card-name">Produit 1</div>
+        <div class="p-card-price">29,99 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la taille</div>
+        <div class="p-sizes">
+          <button class="p-size-btn" onclick="selSize(this)">XS</button>
+          <button class="p-size-btn" onclick="selSize(this)">S</button>
+          <button class="p-size-btn" onclick="selSize(this)">M</button>
+          <button class="p-size-btn" onclick="selSize(this)">L</button>
+          <button class="p-size-btn" onclick="selSize(this)">XL</button>
+          <button class="p-size-btn unavailable" disabled>XXL</button>
+        </div>
+        <button class="p-add-btn" onclick="addCart(this,'Produit 1')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <span class="p-badge p-badge-new">Nouveau</span>
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M8 16l8-8h12l4 6 4-6h12l8 8-8 6v28H16V22L8 16z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">T-shirt</div>
+        <div class="p-card-name">Produit 4</div>
+        <div class="p-card-price">24,99 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la taille</div>
+        <div class="p-sizes">
+          <button class="p-size-btn" onclick="selSize(this)">S</button>
+          <button class="p-size-btn" onclick="selSize(this)">M</button>
+          <button class="p-size-btn" onclick="selSize(this)">L</button>
+          <button class="p-size-btn" onclick="selSize(this)">XL</button>
+          <button class="p-size-btn" onclick="selSize(this)">XXL</button>
+        </div>
+        <button class="p-add-btn" onclick="addCart(this,'Produit 4')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+  </div>
+  <footer>
+    <div class="footer-logo">41<span class="gold">44</span>BUY</div>
+    <div class="footer-info">Tous droits réservés © 2025<br>contact@4144buy.com</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE : VESTES
+══════════════════════════════════ -->
+<div class="page" id="page-vestes">
+  <button class="back-btn" onclick="showPage('accueil')"><span class="back-arrow">←</span> Accueil</button>
+  <div class="product-page-header">
+    <h2 class="product-page-title"><em>Vestes</em></h2>
+    <span class="product-count">2 pièces</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <span class="p-badge p-badge-sale">−20%</span>
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M8 16l8-8h12l4 6 4-6h12l8 8-8 6v28H16V22L8 16z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Veste</div>
+        <div class="p-card-name">Produit 2</div>
+        <div class="p-card-price">79,99 € <span class="p-old-price">99,99 €</span></div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la taille</div>
+        <div class="p-sizes">
+          <button class="p-size-btn unavailable" disabled>XS</button>
+          <button class="p-size-btn" onclick="selSize(this)">S</button>
+          <button class="p-size-btn" onclick="selSize(this)">M</button>
+          <button class="p-size-btn" onclick="selSize(this)">L</button>
+          <button class="p-size-btn" onclick="selSize(this)">XL</button>
+          <button class="p-size-btn" onclick="selSize(this)">XXL</button>
+        </div>
+        <button class="p-add-btn" onclick="addCart(this,'Produit 2')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M8 16l8-8h12l4 6 4-6h12l8 8-8 6v28H16V22L8 16z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Veste</div>
+        <div class="p-card-name">Produit 6</div>
+        <div class="p-card-price">89,99 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la taille</div>
+        <div class="p-sizes">
+          <button class="p-size-btn" onclick="selSize(this)">S</button>
+          <button class="p-size-btn" onclick="selSize(this)">M</button>
+          <button class="p-size-btn" onclick="selSize(this)">L</button>
+          <button class="p-size-btn" onclick="selSize(this)">XL</button>
+        </div>
+        <button class="p-add-btn" onclick="addCart(this,'Produit 6')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+  </div>
+  <footer>
+    <div class="footer-logo">41<span class="gold">44</span>BUY</div>
+    <div class="footer-info">Tous droits réservés © 2025<br>contact@4144buy.com</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE : PANTALONS
+══════════════════════════════════ -->
+<div class="page" id="page-pantalons">
+  <button class="back-btn" onclick="showPage('accueil')"><span class="back-arrow">←</span> Accueil</button>
+  <div class="product-page-header">
+    <h2 class="product-page-title">Panta<em>lons</em></h2>
+    <span class="product-count">1 pièce</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M12 8h40v8l-8 32h-8l-4-16-4 16h-8L12 16V8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Pantalon</div>
+        <div class="p-card-name">Produit 3</div>
+        <div class="p-card-price">54,99 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la taille</div>
+        <div class="p-sizes">
+          <button class="p-size-btn" onclick="selSize(this)">XS</button>
+          <button class="p-size-btn" onclick="selSize(this)">S</button>
+          <button class="p-size-btn" onclick="selSize(this)">M</button>
+          <button class="p-size-btn" onclick="selSize(this)">L</button>
+          <button class="p-size-btn" onclick="selSize(this)">XL</button>
+        </div>
+        <button class="p-add-btn" onclick="addCart(this,'Produit 3')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+  </div>
+  <footer>
+    <div class="footer-logo">41<span class="gold">44</span>BUY</div>
+    <div class="footer-info">Tous droits réservés © 2025<br>contact@4144buy.com</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE : ACCESSOIRES
+══════════════════════════════════ -->
+<div class="page" id="page-accessoires">
+  <button class="back-btn" onclick="showPage('accueil')"><span class="back-arrow">←</span> Accueil</button>
+  <div class="product-page-header">
+    <h2 class="product-page-title">Acces<em>soires</em></h2>
+    <span class="product-count">1 pièce</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="1.5"/><path d="M22 32h20M32 22v20" stroke="currentColor" stroke-width="1.5"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Accessoire</div>
+        <div class="p-card-name">Produit 5</div>
+        <div class="p-card-price">19,99 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Taille</div>
+        <div class="p-sizes">
+          <button class="p-size-btn" onclick="selSize(this)">Unique</button>
+        </div>
+        <button class="p-add-btn" onclick="addCart(this,'Produit 5')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+  </div>
+  <footer>
+    <div class="footer-logo">41<span class="gold">44</span>BUY</div>
+    <div class="footer-info">Tous droits réservés © 2025<br>contact@4144buy.com</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE : CHAUSSURES
+══════════════════════════════════ -->
+<div class="page" id="page-chaussures">
+  <button class="back-btn" onclick="showPage('accueil')"><span class="back-arrow">←</span> Accueil</button>
+  <div class="product-page-header">
+    <h2 class="product-page-title">Chaus<em>sures</em></h2>
+    <span class="product-count">14 pièces</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <span class="p-badge p-badge-new">Nouveau</span>
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">Louis Vuitton LV Skate</div>
+        <div class="p-card-price">27,79 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn unavailable" disabled>40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'Louis Vuitton LV Skate\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <span class="p-badge p-badge-new">Nouveau</span>
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">Dior B30</div>
+        <div class="p-card-price">17,79 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn" onclick="selSize(this)">40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'Dior B30\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">Dior B22</div>
+        <div class="p-card-price">25,91 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn unavailable" disabled>39</button><button class="p-size-btn" onclick="selSize(this)">40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'Dior B22\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">Louis Vuitton LV Trainer</div>
+        <div class="p-card-price">19,37 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn unavailable" disabled>40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'Louis Vuitton LV Trainer\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">Louis Vuitton LV Runner Tatic</div>
+        <div class="p-card-price">29,32 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn" onclick="selSize(this)">40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'Louis Vuitton LV Runner Tatic\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <span class="p-badge p-badge-sale">-15%</span>
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">Balenciaga Track</div>
+        <div class="p-card-price">23,98 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn" onclick="selSize(this)">40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'Balenciaga Track\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <span class="p-badge p-badge-new">Nouveau</span>
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">Lanvin Curb</div>
+        <div class="p-card-price">30,18 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn" onclick="selSize(this)">40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'Lanvin Curb\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <span class="p-badge p-badge-new">Nouveau</span>
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">Nike Air Max Plus TN</div>
+        <div class="p-card-price">20,56 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn" onclick="selSize(this)">40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'Nike Air Max Plus TN\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <span class="p-badge p-badge-sale">-15%</span>
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">Nike Air Max 95</div>
+        <div class="p-card-price">17,04 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn" onclick="selSize(this)">40</button><button class="p-size-btn unavailable" disabled>41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'Nike Air Max 95\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">Nike P-6000</div>
+        <div class="p-card-price">27,07 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn" onclick="selSize(this)">40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'Nike P-6000\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">New Balance 9060</div>
+        <div class="p-card-price">25,72 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn" onclick="selSize(this)">40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn unavailable" disabled>43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'New Balance 9060\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">New Balance 1906R</div>
+        <div class="p-card-price">20,86 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn" onclick="selSize(this)">40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'New Balance 1906R\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <span class="p-badge p-badge-new">Nouveau</span>
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">ASICS Gel-Kayano 14</div>
+        <div class="p-card-price">22,23 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn" onclick="selSize(this)">40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn unavailable" disabled>44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'ASICS Gel-Kayano 14\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-card-media">
+        <span class="p-badge p-badge-sale">-15%</span>
+        <div class="p-card-placeholder">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M6 40c0-4 3-7 7-9l10-5c3-2 5-5 6-9l2-7 4 1c1 5 3 9 7 12l8 6c4 3 7 7 7 11v6H6v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Ajouter une image
+        </div>
+        <div class="p-card-reveal"><span class="p-reveal-text">Voir le produit</span></div>
+      </div>
+      <div class="p-card-body">
+        <div class="p-card-cat">Chaussure</div>
+        <div class="p-card-name">ASICS Gel-NYC</div>
+        <div class="p-card-price">19,56 €</div>
+        <div class="p-divider"></div>
+        <div class="p-size-label">Sélectionner la pointure</div>
+        <div class="p-sizes"><button class="p-size-btn" onclick="selSize(this)">39</button><button class="p-size-btn unavailable" disabled>40</button><button class="p-size-btn" onclick="selSize(this)">41</button><button class="p-size-btn" onclick="selSize(this)">42</button><button class="p-size-btn" onclick="selSize(this)">43</button><button class="p-size-btn" onclick="selSize(this)">44</button></div>
+        <button class="p-add-btn" onclick="addCart(this,\'ASICS Gel-NYC\')"><span>Ajouter au panier</span></button>
+      </div>
+    </div>
+
+  </div>
+  <footer>
+    <div class="footer-logo">41<span class="gold">44</span>BUY</div>
+    <div class="footer-info">Tous droits réservés © 2025<br>contact@4144buy.com</div>
+  </footer>
+</div>
+
+<!-- ── TOAST ── -->
+<div id="toast"></div>
+
+<!-- ── JAVASCRIPT ── -->
+<script>
+const pages = ['accueil','tshirts','vestes','pantalons','accessoires','chaussures'];
+
+function showPage(id) {
+  pages.forEach(p => {
+    const el = document.getElementById('page-' + p);
+    el.classList.remove('active','visible');
+  });
+  document.querySelectorAll('.nav-link').forEach((btn, i) => {
+    btn.classList.toggle('active', pages[i] === id);
+  });
+  const target = document.getElementById('page-' + id);
+  target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  requestAnimationFrame(() => requestAnimationFrame(() => target.classList.add('visible')));
+}
+
+// Init first page visible
+document.getElementById('page-accueil').classList.add('visible');
+
+// Header scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('main-header').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+function selSize(btn) {
+  btn.closest('.p-sizes').querySelectorAll('.p-size-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function addCart(btn, name) {
+  const sel = btn.closest('.p-card-body').querySelector('.p-size-btn.selected');
+  if (!sel) {
+    const s = btn.querySelector('span');
+    s.textContent = '— Choisir une taille';
+    setTimeout(() => s.textContent = 'Ajouter au panier', 1600);
+    return;
+  }
+  const t = document.getElementById('toast');
+  t.textContent = name + ' · ' + sel.textContent + ' — Ajouté';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+</script>
+</body>
+</html>
